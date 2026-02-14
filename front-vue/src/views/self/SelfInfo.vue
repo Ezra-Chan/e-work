@@ -11,10 +11,10 @@
     <el-collapse v-model="activeNames">
       <el-collapse-item title="个人信息" name="self">
         <el-form-item label="姓名" prop="realName">
-          <el-input v-model.trim="cUserInfo?.realName" readonly />
+          <el-input v-model.trim="cUserInfo.realName" readonly />
         </el-form-item>
         <el-form-item label="性别" prop="sex">
-          <el-select v-model="cUserInfo?.sex" class="w-100%">
+          <el-select v-model="cUserInfo.sex" class="w-100%">
             <el-option
               v-for="item in SEX"
               :key="item"
@@ -25,7 +25,7 @@
         </el-form-item>
         <el-form-item label="邮箱" prop="email">
           <el-autocomplete
-            v-model="cUserInfo?.email"
+            v-model="cUserInfo.email"
             :fetch-suggestions="querySearch"
             :trigger-on-focus="false"
             clearable
@@ -34,13 +34,13 @@
           />
         </el-form-item>
         <el-form-item label="手机号" prop="phoneNumber">
-          <el-input v-model="cUserInfo?.phoneNumber" />
+          <el-input v-model="cUserInfo.phoneNumber" />
         </el-form-item>
         <el-form-item label="身份证号" prop="idCard">
-          <el-input v-model="cUserInfo?.idCard" />
+          <el-input v-model="cUserInfo.idCard" />
         </el-form-item>
         <el-form-item label="婚姻状况" prop="maritalStatus">
-          <el-select v-model="cUserInfo?.maritalStatus" class="w-100%">
+          <el-select v-model="cUserInfo.maritalStatus" class="w-100%">
             <el-option
               v-for="item in MARITAL_STATUS"
               :key="item"
@@ -51,7 +51,7 @@
           </el-select>
         </el-form-item>
         <el-form-item label="政治面貌" prop="politicalStatus">
-          <el-select v-model="cUserInfo?.politicalStatus" class="w-100%">
+          <el-select v-model="cUserInfo.politicalStatus" class="w-100%">
             <el-option
               v-for="item in POLITICAL_STATUS"
               :key="item"
@@ -61,7 +61,7 @@
           </el-select>
         </el-form-item>
         <el-form-item label="民族" prop="nationId">
-          <el-select v-model="cUserInfo?.nationId" class="w-100%">
+          <el-select v-model="cUserInfo.nationId" class="w-100%">
             <el-option
               v-for="item in nations"
               :key="item.id"
@@ -71,18 +71,18 @@
           </el-select>
         </el-form-item>
         <el-form-item label="籍贯" prop="nativePlace">
-          <el-input v-model="cUserInfo?.nativePlace" />
+          <el-input v-model="cUserInfo.nativePlace" />
         </el-form-item>
         <el-form-item label="户口所在地" prop="accountLocation">
-          <el-input v-model="cUserInfo?.accountLocation" />
+          <el-input v-model="cUserInfo.accountLocation" />
         </el-form-item>
         <el-form-item label="住址" prop="address">
-          <el-input v-model="cUserInfo?.address" />
+          <el-input v-model="cUserInfo.address" />
         </el-form-item>
       </el-collapse-item>
       <el-collapse-item title="学历信息" name="education">
         <el-form-item label="学历" prop="education">
-          <el-select v-model="cUserInfo?.education" class="w-100%">
+          <el-select v-model="cUserInfo.education" class="w-100%">
             <el-option
               v-for="item in EDUCATION"
               :key="item"
@@ -92,11 +92,11 @@
           </el-select>
         </el-form-item>
         <el-form-item label="毕业院校" prop="graduateSchool">
-          <el-input v-model="cUserInfo?.graduateSchool" />
+          <el-input v-model="cUserInfo.graduateSchool" />
         </el-form-item>
         <el-form-item label="毕业时间" prop="graduateTime">
           <el-date-picker
-            v-model="cUserInfo?.graduateTime"
+            v-model="cUserInfo.graduateTime"
             type="date"
             class="!w-100%"
           />
@@ -105,24 +105,24 @@
       <el-collapse-item title="工作信息" name="work">
         <el-form-item label="加入时间" prop="joinTime">
           <el-date-picker
-            v-model="cUserInfo?.joinTime"
+            v-model="cUserInfo.joinTime"
             type="date"
             class="!w-100%"
             disabled
           />
         </el-form-item>
         <el-form-item label="部门" prop="deptName">
-          <el-input v-model="cUserInfo?.deptName" disabled />
+          <el-input v-model="cUserInfo.deptName" disabled />
         </el-form-item>
         <el-form-item label="职位" prop="positionName">
-          <el-input v-model="cUserInfo?.positionName" disabled />
+          <el-input v-model="cUserInfo.positionName" disabled />
         </el-form-item>
         <el-form-item label="直接主管" prop="leaderName">
-          <el-input v-model="cUserInfo?.leaderName" disabled />
+          <el-input v-model="cUserInfo.leaderName" disabled />
         </el-form-item>
         <el-form-item label="员工类型" prop="employeeType">
           <el-select
-            v-model="cUserInfo?.employeeType"
+            v-model="cUserInfo.employeeType"
             class="w-100% readonly-select"
             disabled
           >
@@ -136,7 +136,7 @@
         </el-form-item>
         <el-form-item label="员工状态" prop="employeeStatus">
           <el-select
-            v-model="cUserInfo?.employeeStatus"
+            v-model="cUserInfo.employeeStatus"
             class="w-100% readonly-select"
             disabled
           >
@@ -151,13 +151,13 @@
       </el-collapse-item>
       <el-collapse-item title="财务信息" name="finance">
         <el-form-item label="银行卡号" prop="bankCard">
-          <el-input v-model="cUserInfo?.bankCard" />
+          <el-input v-model="cUserInfo.bankCard" />
         </el-form-item>
         <el-form-item label="社保卡号" prop="socialSecurity">
-          <el-input v-model="cUserInfo?.socialSecurity" />
+          <el-input v-model="cUserInfo.socialSecurity" />
         </el-form-item>
         <el-form-item label="公积金号" prop="accumulationFund">
-          <el-input v-model="cUserInfo?.accumulationFund" />
+          <el-input v-model="cUserInfo.accumulationFund" />
         </el-form-item>
       </el-collapse-item>
     </el-collapse>
@@ -193,9 +193,10 @@ const defaultInfo = ref<IUserInfo>({
 
 const globalStore = useGlobalStore();
 const { userInfo } = storeToRefs(globalStore);
-const { cloned: cUserInfo, sync } = useCloned(userInfo || defaultInfo, {
-  manual: true,
-});
+const { cloned: cUserInfo, sync } = useCloned(
+  userInfo.value || defaultInfo.value,
+  { manual: true }
+);
 const selfInfoForm = $ref<FormInstance>();
 const rules = $ref<FormRules<SelfInfoFormRule>>({
   realName: [{ required: true }],
