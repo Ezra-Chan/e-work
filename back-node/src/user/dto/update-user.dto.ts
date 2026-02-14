@@ -1,8 +1,9 @@
 import { PartialType } from '@nestjs/swagger';
 import { ApiPropertyDesc } from 'src/utils/customDecorator';
 import { UserDesc } from 'src/utils/entitiesDescription';
+// import { Role } from 'src/role/entities/role.entity';
 import { CreateUserDto } from './create-user.dto';
-import { IsDateString, IsIP, IsOptional } from 'class-validator';
+import { IsDateString, IsOptional } from 'class-validator';
 
 export class UpdateUserDto extends PartialType(CreateUserDto) {
   @ApiPropertyDesc(UserDesc, {
@@ -15,6 +16,10 @@ export class UpdateUserDto extends PartialType(CreateUserDto) {
 
   @ApiPropertyDesc(UserDesc, { example: '127.0.0.1', required: false })
   @IsOptional()
-  @IsIP('4', { message: '最后登录IP格式不正确' })
+  // @IsIP('4', { message: '最后登录IP格式不正确' })
   lastLoginIp?: string;
+
+  // @ApiPropertyDesc(UserDesc, { example: '127.0.0.1', required: false })
+  // @IsOptional()
+  // role?: Role;
 }

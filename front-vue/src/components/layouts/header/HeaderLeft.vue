@@ -1,5 +1,5 @@
 <template>
-  <div id="headerLeft">
+  <div id="headerLeft" class="flex items-center">
     <el-icon
       :size="IconSize"
       @click="() => globalStore.setGlobalState({ isCollapse: !isCollapse })"
@@ -8,15 +8,16 @@
     >
       <component :is="isCollapse ? Expand : Fold" />
     </el-icon>
+    <Weather useLocation />
   </div>
 </template>
 
 <script setup lang="ts">
 import { Expand, Fold } from '@element-plus/icons-vue';
-import { GlobalStore } from '@/store';
+import { useGlobalStore } from '@/store';
 import { IconSize } from 'utils/constants';
 
-const globalStore = GlobalStore();
+const globalStore = useGlobalStore();
 const isCollapse = computed(() => globalStore.isCollapse);
 </script>
 

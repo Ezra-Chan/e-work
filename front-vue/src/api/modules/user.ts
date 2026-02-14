@@ -48,6 +48,15 @@ export const updateUser = (id: number, data: Partial<IUserInfo>) =>
   request.patch(`/user/${id}`, data);
 
 /**
+ * 更新用户信息
+ * @param id 用户ID
+ * @param data 用户信息
+ * @returns
+ */
+export const updateSelf = (data: Partial<IUserInfo>) =>
+  request.post(`/user/updateSelf`, data);
+
+/**
  * 修改密码
  * @param params
  * @param params.oldPwd 旧密码

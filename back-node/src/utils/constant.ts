@@ -62,3 +62,31 @@ export enum POLITICAL_STATUS {
   MASS = '群众',
   OTHER = '其它',
 }
+
+/**
+ * 自己可以修改的信息
+ */
+export const SELF_EDITABLE = [
+  'avatar',
+  'password',
+  'signature',
+  'sex',
+  'email',
+  'phoneNumber',
+  'idCard',
+  'maritalStatus',
+  'politicalStatus',
+  'nation',
+  'nativePlace',
+  'accountLocation',
+  'address',
+  'education',
+  'graduateSchool',
+  'graduateTime',
+  'bankCard',
+  'socialSecurity',
+  'accumulationFund',
+  'lastLoginIp',
+  'lastLoginTime',
+  'updateTime',
+];

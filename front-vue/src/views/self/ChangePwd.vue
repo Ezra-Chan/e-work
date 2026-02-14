@@ -1,3 +1,10 @@
+<!--
+ * @Author: chenxin559
+ * @Date: 2025-08-05 17:01:17
+ * @LastEditors: chenxin559
+ * @LastEditTime: 2025-08-11 15:20:28
+ * @Description: 个人中心-修改密码页签
+-->
 <template>
   <el-form
     ref="formRef"
@@ -27,6 +34,9 @@
 import type { FormInstance, FormRules } from 'element-plus';
 import { changePassword } from 'api/modules/user';
 import { encrypt } from 'utils/encrypt';
+import { handleLogout } from '@/utils';
+
+const router = useRouter();
 
 const pwdForm = $ref<IPwdForm>({
   oldPwd: '',
@@ -73,7 +83,8 @@ const confirm = async () => {
           ElMessage.error(message);
           return;
         }
-        ElMessage.success('修改成功!');
+        ElMessage.success('修改成功!请重新登录');
+        setTimeout(() => handleLogout(router), 1000);
       } catch (error) {
         console.error(error);
       } finally {

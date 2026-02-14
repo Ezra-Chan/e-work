@@ -24,10 +24,12 @@ export const getBirthdayByIdCard = (idCard: string): string => {
  * @returns 年龄
  */
 export const getAgeByBirthday = (birthday: string): number => {
+  if (!birthday) return 0;
   const birthDate = dayjs(birthday);
   const now = dayjs();
   const diff = now.diff(birthDate, 'year');
-  return Math.round(diff);
+  const age = Math.round(diff);
+  return age >= 0 ? age : 0;
 };
 
 /**

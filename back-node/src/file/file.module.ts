@@ -14,9 +14,12 @@ import { checkDirAndCreate } from 'src/utils/file';
       storage: diskStorage({
         destination: (req, _, cb) => {
           const { id } = req.user as ISimpleUser;
-          const filePath = `files/${id}/${dayjs().format('YYYYMM')}`;
+          const filePath = join(
+            process.env.FILE_UPLOAD_PATH,
+            `${id}/${dayjs().format('YYYYMM')}`
+          );
           checkDirAndCreate(filePath);
-          return cb(null, join(__dirname, '../', filePath));
+          return cb(null, filePath);
         },
         filename: (_, file, cb) => {
           const randomName = Array(32)

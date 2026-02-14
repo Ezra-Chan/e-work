@@ -5,7 +5,7 @@
         <div class="flex flex-col items-center gap-8">
           <ework-avatar
             :size="180"
-            :src="avatar"
+            :src="userInfo?.avatar"
             class="cursor-pointer hover:scale-110 transition-all-300"
             title="点击修改头像"
             @click="imageCroppingVisible = true"
@@ -23,7 +23,7 @@
             {{ deptName }}
           </span>
           <div class="text-6 flex gap-8">
-            <span title="性别">{{ sex }}</span>
+            <span title="性别">{{ userInfo?.sex }}</span>
             <span title="年龄">{{ age }}岁</span>
           </div>
           <el-text
@@ -79,7 +79,7 @@
   <image-cropping-modal
     title="更换头像"
     :visible="imageCroppingVisible"
-    :img-src="avatar"
+    :img-src="userInfo?.avatar"
     @close="imageCroppingVisible = false"
     @upload="uploadAvatar"
   />
@@ -88,8 +88,9 @@
 <script setup lang="ts">
 import { EditPen } from '@element-plus/icons-vue';
 import { ElInput } from 'element-plus';
-import { GlobalStore } from '@/store';
-import { getUserInfo, getUserFaces, updateUser } from 'api/modules/user';
+import { storeToRefs } from 'pinia';
+import { useGlobalStore } from '@/store';
+import { getUserInfo, getUserFaces, updateSelf } from 'api/modules/user';
 import { uploadFile } from 'api/modules/common';
 import { getAgeByIdCard } from 'utils/timeFunc';
 import { useCompRef } from 'utils/useCompRef';
@@ -97,14 +98,11 @@ import ChangePwd from './ChangePwd.vue';
 import SelfInfo from './SelfInfo.vue';
 // import SelfInfo from './Self.vue';
 
-defineOptions({
-  name: 'Self',
-});
+defineOptions({ name: 'Self' });
 
-const globalStore = GlobalStore();
-const { id, realName, avatar, deptName, sex, idCard, position, signature } = $(
-  globalStore.userInfo
-);
+const globalStore = useGlobalStore();
+const { userInfo } = storeToRefs(globalStore);
+const { id, realName, deptName, position, signature } = $(globalStore.userInfo);
 const tabs = markRaw([
   {
     label: '个人信息',
@@ -124,13 +122,16 @@ let imageCroppingVisible = $ref(false);
 let isInput = $ref(false);
 let newSignature = $ref(signature);
 const signatureRef = $(useCompRef(ElInput));
-const age = computed(() => getAgeByIdCard(idCard));
-const buttonName = computed(() => (userFaces.length ? '添加人脸' : '注册人脸'));
+const age = computed(() => getAgeByIdCard(userInfo.value?.idCard));
+const buttonName = computed(() =>
+  userFaces?.length ? '添加人脸' : '注册人脸'
+);
 
 onMounted(() => {
   getUserFacesApi();
 });
 
+/** 获取用户信息，存储到全局store */
 const getUserInfoApi = async () => {
   const { data } = await getUserInfo(id);
   globalStore.setGlobalState({ userInfo: data });
@@ -149,10 +150,11 @@ const switchInput = () => {
   isInput = !isInput;
 };
 
+/** 修改签名 */
 const changeSignature = async (e: any) => {
   const val = e.target?.value;
   if (val !== signature && (val || signature)) {
-    const { success, message } = await updateUser(id, { signature: val });
+    const { success, message } = await updateSelf({ signature: val });
     if (!success) {
       ElMessage.error(message);
       newSignature = signature;
@@ -163,21 +165,30 @@ const changeSignature = async (e: any) => {
   switchInput();
 };
 
+/** 上传人脸数据 */
 const uploadFaceImg = (data: IFaceInfo) => {
   userFaces.push(data.face_token);
   ElMessage.success(buttonName.value + '成功');
 };
 
+/** 上传头像 */
 const uploadAvatar = async (blob: Blob) => {
   const { type } = blob;
   const suffix = type.split('/')[1];
   // 将blob格式转化为File
   const file = new File([blob], `${realName}.${suffix}`, { type });
-  console.log('file', file);
-
   const { success, data } = await uploadFile(file);
   if (success) {
-    console.log('data', data);
+    const { success, message } = await updateSelf({ avatar: data.path });
+    if (success) {
+      ElMessage.success('更换头像成功');
+      imageCroppingVisible = false;
+      getUserInfoApi();
+    } else {
+      ElMessage.error(message);
+    }
+  } else {
+    ElMessage.error('上传失败');
   }
 };
 

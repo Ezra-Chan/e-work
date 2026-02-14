@@ -107,7 +107,7 @@ declare interface IUserInfo {
   maritalStatus?: MARITAL_STATUS;
   nativePlace?: string;
   politicalStatus?: POLITICAL_STATUS;
-  nation?: string;
+  nation?: number;
   nationId?: number;
   nationName?: string;
   accountLocation?: string;

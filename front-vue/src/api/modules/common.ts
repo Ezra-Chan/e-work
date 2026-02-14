@@ -1,7 +1,15 @@
 import request from '../request';
 import { NewResponse } from '../request/types';
 
-export const uploadFile = (file: File): Promise<NewResponse<string>> =>
+type UploadFileResponse = {
+  path: string;
+  size: number;
+};
+
+/** 上传文件 */
+export const uploadFile = (
+  file: File
+): Promise<NewResponse<UploadFileResponse>> =>
   request.post(
     '/file/upload',
     { file },

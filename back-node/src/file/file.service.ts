@@ -12,7 +12,7 @@ export class UploadService {
       filename,
       mimetype,
       originalname,
-      path,
+      path: process.env.FILE_ACCESS_PREFIX + '/' + path,
       size,
     };
   }
@@ -37,6 +37,6 @@ export class UploadService {
   }
 
   getRelativePath(filePath: string) {
-    return relative(join(__dirname, '../'), filePath);
+    return relative(process.env.FILE_UPLOAD_PATH, filePath);
   }
 }

@@ -6,9 +6,9 @@
 
 <script setup lang="ts" name="main">
 import { storeToRefs } from 'pinia';
-import { GlobalStore } from '@/store';
+import { useGlobalStore } from '@/store';
 
-const globalStore = GlobalStore();
+const globalStore = useGlobalStore();
 const { isCollapse } = storeToRefs(globalStore);
 
 let screenWidth = $ref(0);

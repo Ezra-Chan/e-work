@@ -20,7 +20,7 @@ declare type SelfInfoFormRule = {
   accountLocation?: string;
   address?: string;
 
-  education?: string;
+  education?: EDUCATION;
   graduateSchool?: string;
   graduateTime?: string;
 

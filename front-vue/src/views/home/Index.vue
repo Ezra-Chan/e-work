@@ -12,16 +12,15 @@
 </template>
 
 <script setup lang="ts" name="Home">
-import { GlobalStore } from '@/store';
+import { useGlobalStore } from '@/store';
 import { getUserInfo } from 'api/modules/user';
+import { storeToRefs } from 'pinia';
 
-defineOptions({
-  name: 'Home',
-});
+defineOptions({ name: 'Home' });
 
 const router = useRouter();
-const globalStore = GlobalStore();
-const isCollapse = computed(() => globalStore.isCollapse);
+const globalStore = useGlobalStore();
+const { isCollapse } = storeToRefs(globalStore);
 const asideWidth = computed(() => (isCollapse.value ? '6.4rem' : '20rem'));
 
 router.beforeEach(to => {

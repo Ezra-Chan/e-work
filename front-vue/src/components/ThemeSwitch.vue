@@ -13,14 +13,14 @@
 
 <script setup lang="ts">
 import { Sunny, Moon } from '@element-plus/icons-vue';
-import { GlobalStore } from '@/store';
+import { useGlobalStore } from '@/store';
 
-const globalStore = GlobalStore();
+const globalStore = useGlobalStore();
 // 暗黑模式
 const isDark = useDark();
 const toggleDark = useToggle(isDark);
 let theme = $ref<typeof isDark>(isDark);
-const changeTheme = (e: boolean) => {
+const changeTheme = (e: any) => {
   toggleDark();
   theme = e;
   globalStore.setGlobalState({ isDark: e });

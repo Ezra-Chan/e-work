@@ -6,5 +6,6 @@ export interface GlobalState {
   isDark: boolean;
   breadcrumb: boolean;
   breadcrumbIcon: boolean;
+  maximize: boolean;
   primary: string;
 }

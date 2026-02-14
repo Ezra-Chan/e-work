@@ -9,6 +9,7 @@ import {
   Req,
 } from '@nestjs/common';
 import { ApiBody, ApiOperation, ApiParam, ApiTags } from '@nestjs/swagger';
+import { pickKeys, SELF_EDITABLE } from 'src/utils';
 import { UserService } from './user.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
@@ -56,8 +57,18 @@ export class UserController {
   @ApiParam({ name: 'id', description: '用户ID' })
   @ApiBody({ type: UpdateUserDto, description: '用户信息' })
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
+  update(@Param('id') id: string, @Body() updateUserDto) {
     return this.userService.update(+id, updateUserDto);
+  }
+
+  @ApiOperation({ summary: '修改自己的信息' })
+  @ApiBody({ type: UpdateUserDto, description: '用户信息' })
+  @Post('updateSelf')
+  updateSelf(@Body() updateUserDto, @Req() req) {
+    return this.userService.updateSelf(
+      pickKeys(updateUserDto, SELF_EDITABLE),
+      req
+    );
   }
 
   @ApiOperation({ summary: '删除指定用户' })

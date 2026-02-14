@@ -83,6 +83,10 @@ export default defineConfig(({ mode }: ConfigEnv) => {
           changeOrigin: true,
           rewrite: (path: string) => path.replace(env.VITE_PREFIX, ''),
         },
+        [env.VITE_FILE_PREFIX]: {
+          target: env.VITE_BASE_URL,
+          changeOrigin: true,
+        },
       },
     },
     css: {

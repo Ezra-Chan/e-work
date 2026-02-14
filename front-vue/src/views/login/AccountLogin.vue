@@ -34,6 +34,7 @@
         class="only-border-bottom"
         size="large"
         clearable
+        show-password
       />
     </el-form-item>
     <el-form-item prop="code">
@@ -186,8 +187,6 @@ const getCaptcha = async () => {
     .el-checkbox__inner::after {
       width: 0.3rem;
       height: 0.7rem;
-      left: 0.4rem;
-      top: 0.1rem;
     }
     .captcha-input {
       width: calc(100% - 24rem);
@@ -195,7 +194,7 @@ const getCaptcha = async () => {
   }
   .only-border-bottom {
     .el-input__wrapper {
-      box-shadow: unset;
+      box-shadow: unset !important;
       border-radius: unset;
       border-bottom: 2px solid var(--el-input-border-color);
       &:hover {

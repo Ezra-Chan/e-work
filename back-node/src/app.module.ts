@@ -1,6 +1,7 @@
 import { ClassSerializerInterceptor, Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { APP_INTERCEPTOR } from '@nestjs/core';
+import { ServeStaticModule } from '@nestjs/serve-static';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { UserModule } from './user/user.module';
@@ -24,6 +25,11 @@ import { MenuModule } from './menu/menu.module';
       database: process.env.DB_DATABASE || 'ework',
       synchronize: true,
       autoLoadEntities: true,
+    }),
+    // 将文件存储到指定路径
+    ServeStaticModule.forRoot({
+      rootPath: process.env.FILE_UPLOAD_PATH,
+      serveRoot: '/files',
     }),
     UserModule,
     AuthModule,

@@ -30,11 +30,11 @@
 </template>
 
 <script setup lang="ts">
-import { GlobalStore } from '@/store';
+import { useGlobalStore } from '@/store';
 
 const systemAbbreviation = import.meta.env.VITE_SYSTEM_ABBREVIATION;
 const router = useRouter();
-const globalStore = GlobalStore();
+const globalStore = useGlobalStore();
 const isCollapse = computed(() => globalStore.isCollapse);
 
 const routerTo = (path: string) => router.push(path);

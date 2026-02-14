@@ -6,10 +6,12 @@ declare namespace Menu {
   interface MenuOptions {
     path: string;
     name: string;
+    title: string;
     component?: string | (() => Promise<unknown>);
     redirect?: string;
     meta: MetaProps;
     children?: MenuOptions[];
+    buttons?: MenuButton[];
   }
   interface MetaProps {
     icon: string;
@@ -20,6 +22,11 @@ declare namespace Menu {
     isFull: boolean;
     isAffix: boolean;
     isKeepAlive: boolean;
+  }
+  interface MenuButton {
+    id: string;
+    title: string;
+    name: string;
   }
 }
 declare type Recordable<T = any> = Record<string, T>;

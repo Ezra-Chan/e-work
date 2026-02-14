@@ -19,7 +19,7 @@ import {
   EMPLOYEE_TYPE,
   EMPLOYEE_STATUS,
 } from 'utils/constants';
-import { GlobalStore } from '@/store';
+import { useGlobalStore } from '@/store';
 import { useCompRef } from '@/utils/useCompRef';
 import ProForm from '@/components/Form/ProForm.vue';
 
@@ -38,7 +38,7 @@ const defaultInfo: IUserInfo = {
   loginName: '',
 };
 
-const globalStore = GlobalStore();
+const globalStore = useGlobalStore();
 const { userInfo = defaultInfo } = $(globalStore);
 const formOptions = markRaw({
   inline: true,

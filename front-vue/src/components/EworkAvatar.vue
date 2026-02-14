@@ -28,6 +28,13 @@ let source = $ref(props.src);
 const errorHandle = () => {
   source = user;
 };
+
+watch(
+  () => props.src,
+  val => {
+    source = val;
+  }
+);
 </script>
 
 <style lang="less">

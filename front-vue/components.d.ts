@@ -66,5 +66,6 @@ declare module 'vue' {
     ThemeSwitch: typeof import('./src/components/ThemeSwitch.vue')['default']
     UploadFace: typeof import('./src/components/UploadFace.vue')['default']
     UserAvatar: typeof import('./src/components/layouts/header/UserAvatar.vue')['default']
+    Weather: typeof import('./src/components/Weather.vue')['default']
   }
 }

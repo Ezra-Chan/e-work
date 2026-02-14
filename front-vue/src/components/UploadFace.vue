@@ -96,7 +96,6 @@ watchEffect(() => {
 <style lang="less">
 .add-face {
   .el-dialog__footer {
-    padding-top: 0;
     height: 52px;
   }
 }

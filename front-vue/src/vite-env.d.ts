@@ -4,6 +4,7 @@ declare interface Window {
 }
 export declare interface ViteEnv {
   VITE_PREFIX: string;
+  VITE_FILE_PREFIX: string;
   VITE_PORT: number;
   VITE_OPEN: boolean | string;
   VITE_SYSTEM_TITLE: string;

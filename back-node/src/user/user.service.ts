@@ -12,7 +12,7 @@ import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { User } from './entities/user.entity';
 import { UserDesc } from 'src/utils/entitiesDescription';
-import { decrypt } from 'src/utils/decrypt';
+import { decrypt } from 'src/utils';
 import { UserMessage, IUser } from './constant';
 import { DepartmentService } from 'src/department/department.service';
 import type { ISimpleUser } from 'src/utils/types';
@@ -154,6 +154,14 @@ export class UserService {
     }
     const info = await this.userRepository.save({ ...user, ...updateUserDto });
     return await this.transformUserInfo(info);
+  }
+
+  /**
+   * 修改自己的个人信息
+   */
+  async updateSelf(updateUserDto: UpdateUserDto, req) {
+    const { id } = req.user;
+    return await this.update(id, updateUserDto);
   }
 
   /**
