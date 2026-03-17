@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>API Test</title>
+  </head>
+  <body>
+    <h1>API Connection Test</h1>
+    <button onclick="testConnection()">Test API Connection</button>
+    <div id="result"></div>
+
+    <script>
+      async function testConnection() {
+        const resultDiv = document.getElementById("result");
+
+        try {
+          // 测试基本连接
+          const response = await fetch("http://localhost:8000/task", {
+            headers: {
+              Authorization:
+                "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicmVhbE5hbWUiOiLotoXnuqfnrqHnkIblkZgiLCJyb2xlSWQiOjEsInJvbGVOYW1lIjoi6LaF57qn566h55CG5ZGYIiwibG9naW5OYW1lIjoiYWRtaW4iLCJhdmF0YXIiOiJodHRwczovL2F2YXRhcnMuZ2l0aHVidXNlcmNvbnRlbnQuY29tL3UvMjEwNzMwMzk_dj00IiwiZGVwdE5hbWUiOiItIiwiZGVwdElkIjpudWxsLCJzZXgiOiLnlLciLCJpYXQiOjE3NzI4ODAyNzAsImV4cCI6MTc3MjkwOTA3MH0.OPWc0kmkwkVB9m4mSIhWjZfrtSUjtLDqGIYLVALrfaQ",
+            },
+          });
+
+          const data = await response.json();
+          resultDiv.innerHTML = `<p style="color: green;">✅ Connection successful!</p><pre>${JSON.stringify(
+            data,
+            null,
+            2
+          )}</pre>`;
+        } catch (error) {
+          resultDiv.innerHTML = `<p style="color: red;">❌ Connection failed: ${error.message}</p>`;
+        }
+      }
+    </script>
+  </body>
+</html>

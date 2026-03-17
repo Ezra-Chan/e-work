@@ -89,4 +89,9 @@ export const MenuDesc = {
   sort: '排序',
   permission: '权限',
   enabled: '是否启用',
+  isShow: '是否显示',
+  isKeepAlive: '是否缓存',
+  isAffix: '是否固定',
+  isLink: '外链地址',
+  isIframe: '是否iframe',
 };

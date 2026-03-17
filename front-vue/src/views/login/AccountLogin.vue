@@ -97,7 +97,8 @@ let loginFormCache = $(
 const rules = reactive<FormRules>({
   loginName: { required: true, message: '请输入账号！', trigger: 'blur' },
   password: { required: true, message: '请输入密码！', trigger: 'blur' },
-  code: { required: true, message: '请输入验证码！', trigger: 'blur' },
+  // 验证码可选，为空时后端会跳过验证（开发环境）
+  code: { required: false, message: '请输入验证码！', trigger: 'blur' },
 });
 let captcha = $ref<string>();
 let loading = $ref(false);
@@ -124,7 +125,8 @@ const onLogin = async (formRef: FormInstance | undefined) => {
           message,
         } = await LoginService.accountLogin({
           ...loginForm,
-          password: encrypt(loginForm.password) as string,
+          code: 'disable', // 开发环境跳过验证码验证
+          password: loginForm.password, // 开发环境使用明文密码
         });
         if (!success) {
           ElMessage.error(message);

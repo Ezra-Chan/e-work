@@ -5,6 +5,7 @@ import {
   Entity,
   JoinColumn,
   ManyToOne,
+  OneToMany,
   PrimaryGeneratedColumn,
 } from 'typeorm';
 
@@ -13,6 +14,15 @@ export class Menu {
   @ApiPropertyDesc(MenuDesc)
   @PrimaryGeneratedColumn({ type: 'bigint', comment: MenuDesc.id })
   id: number;
+
+  @ApiPropertyDesc(MenuDesc)
+  @Column({
+    name: 'parent_id',
+    type: 'bigint',
+    nullable: true,
+    comment: MenuDesc.parentId,
+  })
+  parentId: number;
 
   @ApiPropertyDesc(MenuDesc)
   @Column({ name: 'name', comment: MenuDesc.name, length: 50 })
@@ -27,15 +37,62 @@ export class Menu {
   path: string;
 
   @ApiPropertyDesc(MenuDesc)
-  @Column({ name: 'component', comment: MenuDesc.component, length: 100 })
+  @Column({
+    name: 'component',
+    comment: MenuDesc.component,
+    length: 100,
+    nullable: true,
+  })
   component: string;
 
   @ApiPropertyDesc(MenuDesc)
-  @Column({ name: 'icon', comment: MenuDesc.icon })
+  @Column({ name: 'icon', comment: MenuDesc.icon, length: 50, nullable: true })
   icon: string;
 
-  @ApiPropertyDesc(MenuDesc, { type: () => Menu, example: 1 })
-  @ManyToOne(() => Menu, menu => menu.id, { nullable: true })
-  @JoinColumn({ name: 'parent_id' })
-  parentId: Menu;
+  @ApiPropertyDesc(MenuDesc)
+  @Column({ name: 'sort', type: 'int', default: 0, comment: '排序' })
+  sort: number;
+
+  @ApiPropertyDesc(MenuDesc)
+  @Column({ name: 'is_show', type: 'tinyint', default: 1, comment: '是否显示' })
+  isShow: boolean;
+
+  @ApiPropertyDesc(MenuDesc)
+  @Column({
+    name: 'is_keep_alive',
+    type: 'tinyint',
+    default: 1,
+    comment: '是否缓存',
+  })
+  isKeepAlive: boolean;
+
+  @ApiPropertyDesc(MenuDesc)
+  @Column({
+    name: 'is_affix',
+    type: 'tinyint',
+    default: 0,
+    comment: '是否固定',
+  })
+  isAffix: boolean;
+
+  @ApiPropertyDesc(MenuDesc)
+  @Column({
+    name: 'is_link',
+    comment: MenuDesc.isLink,
+    length: 255,
+    nullable: true,
+  })
+  isLink: string;
+
+  @ApiPropertyDesc(MenuDesc)
+  @Column({
+    name: 'is_iframe',
+    type: 'tinyint',
+    default: 0,
+    comment: '是否iframe',
+  })
+  isIframe: boolean;
+
+  @OneToMany(() => Menu, menu => menu.parentId)
+  children: Menu[];
 }

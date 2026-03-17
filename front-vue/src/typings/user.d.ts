@@ -69,6 +69,27 @@ enum POLITICAL_STATUS {
 declare interface IRole {
   id: number;
   name: string;
+  sort?: number;
+}
+
+/**
+ * @description: 菜单
+ */
+declare interface IMenu {
+  id: number;
+  name: string;
+  title: string;
+  path: string;
+  component?: string;
+  icon?: string;
+  parentId?: number;
+  sort?: number;
+  isShow?: boolean;
+  isLink?: string;
+  isKeepAlive?: boolean;
+  isAffix?: boolean;
+  isIframe?: boolean;
+  children?: IMenu[];
 }
 
 /**
@@ -77,6 +98,7 @@ declare interface IRole {
 declare interface IPosition {
   id: number;
   name: string;
+  sort?: number;
 }
 
 /**
@@ -85,9 +107,13 @@ declare interface IPosition {
 declare interface IDepartment {
   id: number;
   name: string;
+  email?: string;
+  managerId?: number;
   manager?: IUserInfo;
+  parentId?: number;
   parent?: IDepartment;
   children?: IDepartment[];
+  sort?: number;
 }
 
 /**

@@ -13,6 +13,11 @@ import { FaceModule } from './face/face.module';
 import { NationModule } from './dictionaryTable/nation/nation.module';
 import { PositionModule } from './position/position.module';
 import { MenuModule } from './menu/menu.module';
+import { TaskModule } from './task/task.module';
+import { ScheduleModule } from './schedule/schedule.module';
+import { AttendanceModule } from './attendance/attendance.module';
+import { NoticeModule } from './notice/notice.module';
+import { ProcessModule } from './process/process.module';
 
 @Module({
   imports: [
@@ -40,6 +45,11 @@ import { MenuModule } from './menu/menu.module';
     NationModule,
     PositionModule,
     MenuModule,
+    TaskModule,
+    ScheduleModule,
+    AttendanceModule,
+    NoticeModule,
+    ProcessModule,
   ],
   controllers: [AppController],
   providers: [

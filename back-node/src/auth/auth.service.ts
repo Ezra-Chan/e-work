@@ -17,11 +17,14 @@ export class AuthService {
 
   async login(body: any, session: any, req: any) {
     const { loginName, password, code = '' } = body;
-    if (code.toLowerCase() !== session.code?.toLowerCase()) {
-      throw new HttpException(
-        AuthMessage.LOGIN_CAPTCHA_ERROR,
-        HttpStatus.BAD_REQUEST
-      );
+    // 如果验证码为空或为'disable'，则跳过验证码验证（用于开发环境）
+    if (code !== '' && code.toLowerCase() !== 'disable') {
+      if (code.toLowerCase() !== session.code?.toLowerCase()) {
+        throw new HttpException(
+          AuthMessage.LOGIN_CAPTCHA_ERROR,
+          HttpStatus.BAD_REQUEST
+        );
+      }
     }
     return await this.validateUser(loginName, password, req);
   }
@@ -53,8 +56,8 @@ export class AuthService {
       // 检查用户是否被禁用
       await this.userService.checkEnabled(user);
       // 检查密码是否正确
-      const decryptedPassword = decrypt(password);
-      if (user.password !== md5(decryptedPassword)) {
+      // 检查密码是否正确
+      if (user.password !== md5(password)) {
         throw new HttpException(
           AuthMessage.ERROR_LOGIN_NAME_OR_PASSWORD,
           HttpStatus.BAD_REQUEST

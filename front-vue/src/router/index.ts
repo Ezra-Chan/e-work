@@ -4,7 +4,7 @@ import NProgress from '@/config/nprogress';
 const routes: Array<RouteRecordRaw> = [
   {
     path: '/',
-    redirect: '/home',
+    redirect: '/dashboard',
   },
   {
     path: '/login',
@@ -27,6 +27,16 @@ const routes: Array<RouteRecordRaw> = [
     component: () => import('@/views/home/Index.vue'),
     children: [
       {
+        path: '/dashboard',
+        name: 'Dashboard',
+        meta: {
+          title: '首页',
+          keepAlive: true,
+          requireAuth: true,
+        },
+        component: () => import('@/views/dashboard/Index.vue'),
+      },
+      {
         path: '/self',
         name: 'Self',
         meta: {
@@ -45,6 +55,126 @@ const routes: Array<RouteRecordRaw> = [
           requireAuth: true,
         },
         component: () => import('@/views/menu/MenuManage.vue'),
+      },
+      {
+        path: '/userManage',
+        name: 'UserManage',
+        meta: {
+          title: '用户管理',
+          keepAlive: true,
+          requireAuth: true,
+        },
+        component: () => import('@/views/user/Index.vue'),
+      },
+      {
+        path: '/departmentManage',
+        name: 'DepartmentManage',
+        meta: {
+          title: '部门管理',
+          keepAlive: true,
+          requireAuth: true,
+        },
+        component: () => import('@/views/department/Index.vue'),
+      },
+      {
+        path: '/positionManage',
+        name: 'PositionManage',
+        meta: {
+          title: '岗位管理',
+          keepAlive: true,
+          requireAuth: true,
+        },
+        component: () => import('@/views/position/Index.vue'),
+      },
+      {
+        path: '/roleManage',
+        name: 'RoleManage',
+        meta: {
+          title: '角色管理',
+          keepAlive: true,
+          requireAuth: true,
+        },
+        component: () => import('@/views/role/Index.vue'),
+      },
+      {
+        path: '/fileManage',
+        name: 'FileManage',
+        meta: {
+          title: '文件管理',
+          keepAlive: true,
+          requireAuth: true,
+        },
+        component: () => import('@/views/file/Index.vue'),
+      },
+      {
+        path: '/taskManage',
+        name: 'TaskManage',
+        meta: {
+          title: '任务管理',
+          keepAlive: true,
+          requireAuth: true,
+        },
+        component: () => import('@/views/task/Index.vue'),
+      },
+      {
+        path: '/scheduleManage',
+        name: 'ScheduleManage',
+        meta: {
+          title: '日程管理',
+          keepAlive: true,
+          requireAuth: true,
+        },
+        component: () => import('@/views/schedule/Index.vue'),
+      },
+      {
+        path: '/attendanceManage',
+        name: 'AttendanceManage',
+        meta: {
+          title: '考勤管理',
+          keepAlive: true,
+          requireAuth: true,
+        },
+        component: () => import('@/views/attendance/Index.vue'),
+      },
+      {
+        path: '/noticeManage',
+        name: 'NoticeManage',
+        meta: {
+          title: '公告管理',
+          keepAlive: true,
+          requireAuth: true,
+        },
+        component: () => import('@/views/notice/Index.vue'),
+      },
+      {
+        path: '/processManage',
+        name: 'ProcessManage',
+        meta: {
+          title: '流程管理',
+          keepAlive: true,
+          requireAuth: true,
+        },
+        component: () => import('@/views/process/List.vue'),
+      },
+      {
+        path: '/process/create',
+        name: 'ProcessCreate',
+        meta: {
+          title: '新建申请',
+          keepAlive: true,
+          requireAuth: true,
+        },
+        component: () => import('@/views/process/Create.vue'),
+      },
+      {
+        path: '/process/detail/:id',
+        name: 'ProcessDetail',
+        meta: {
+          title: '申请详情',
+          keepAlive: true,
+          requireAuth: true,
+        },
+        component: () => import('@/views/process/Detail.vue'),
       },
     ],
   },

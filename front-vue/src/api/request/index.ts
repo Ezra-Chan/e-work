@@ -12,7 +12,7 @@ interface NewRequestConfig<T, R> extends RequestConfig<NewResponse<R>> {
 }
 
 const request = new Request({
-  baseURL: import.meta.env.VITE_PREFIX,
+  baseURL: import.meta.env.VITE_BASE_URL,
   timeout: 1000 * 60 * 1,
   interceptors: {
     // 请求拦截器
